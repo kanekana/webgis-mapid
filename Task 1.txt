@@ -1,0 +1,53 @@
+﻿EKSPLORASI DATA SPASIAL DAN PARTICIPATORY EMOTIONAL MAPPING
+
+
+1. Judul Eksplorasi Data
+Pemetaan Partisipatif Persepsi Emosi Masyarakat (Participatory Emotional Mapping) Berbasis Indikator Emoji di Provinsi DKI Jakarta.
+
+
+2. Wilayah Studi
+Provinsi DKI Jakarta, Indonesia (Skala Wilayah Kota/Administrasi).
+
+
+3. Sumber Data dan Jenis Data
+Data Utama (Digitasi): Dataset spasial hasil data urun daya (crowdsourcing) emosi masyarakat perkotaan.
+Peta Dasar (Base Map): OpenStreetMap standar berbasis XYZ Tiles (Raster Tile Layer).
+
+
+4. Informasi Dasar Data
+Jenis Geometri: Titik (Point).
+Atribut Utama: 
+id: Identitas unik urutan data (Integer).
+Emoji: Simbol ekspresi wajah digital UTF-8 (Text).
+Emotion: Kategori sentimen psikologis pengguna jalan (Text).
+Reason: Alasan objektif terkait kondisi infrastruktur di lokasi (Text).
+Sistem Koordinat / CRS Asli: EPSG:4326 - WGS 84.
+Cakupan Wilayah Data: Meliputi koridor jalan protokol dan kawasan transit utama di wilayah administratif Provinsi DKI Jakarta.
+
+
+5. Alur Pengerjaan Sederhana
+1. Membuka software QGIS dan memanggil peta dasar OpenStreetMap dari menu XYZ Tiles untuk visualisasi referensi geografi wilayah DKI Jakarta.
+2. Mengidentifikasi parameter wilayah cakupan studi secara visual pada kanvas QGIS dengan mengatur skala peta ke 1:150.000.
+3. Membuat layer data spasial baru (New Shapefile Layer) bergeometri Point bernama 'titik_emosi_jakarta' dengan skema kolom khusus teks (Emoji, Emotion, Reason).
+4. Melakukan digitasi mandiri sebanyak 5 sampel titik input objektif yang mewakili persepsi emosi masyarakat di persimpangan jalan Jakarta menggunakan indikator emoji (😡, 😨, 😶, 🤔, 😊).
+5. Mengatur visualisasi peta (Plotting & Styling) menggunakan metode Categorized Styling berdasarkan jenis emosi dan menyalakan Single Labels dengan fitur Text Buffer agar teks deskripsi emosi terbaca jelas di atas peta dasar jalan yang ramai.
+6. Mentransformasikan koordinat data ke proyeksi meter lokal Jakarta, yaitu WGS 84 / UTM zone 48S (EPSG:32748) untuk memastikan akurasi jarak spasial tata ruang.
+7. Mengeksport layer hasil digitasi partisipatif kembali ke format GeoJSON dengan sistem koordinat standar EPSG:4326 untuk kebutuhan pengembangan platform WebGIS.
+
+
+
+
+6. Peta Visualisasi dari QGIS
+  
+
+
+
+7. Catatan Potensi Penggunaan Data dalam WebGIS
+File GeoJSON hasil eksplorasi dan digitasi 5 titik persepsi emosi berbasis emoji di DKI Jakarta ini memiliki fungsi yang sangat spesifik dan krusial di dalam pengembangan proyek WebGIS kedepan. Ketika diintegrasikan ke dalam framework peta interaktif (seperti Leaflet atau Mapbox), data ini tidak lagi menjadi titik koordinat statis, melainkan berfungsi sebagai Layer Sentimen Publik (Crowdsourced Emotional Layer) yang terhubung dengan komponen kecerdasan sistem (intelligence layer).
+Di dalam proyek WebGIS nanti, file data spasial ini akan menjalankan 3 fungsi operasional utama:
+* Sebagai Input Variabel Pembobot Keparahan (Severity Weighting Input)
+Fungsi utama data ini adalah mengubah visualisasi peta dari sekadar heatmap kepadatan laporan biasa menjadi Peta Beban Psikologis Komunitas. Di dalam sistem, data emosi individual (😡, 😨, 😶, 🤔, 😊) dikonversi menjadi nilai numerik tetap (stress score, fear score, dan urgency score). Jika sebuah wilayah di Jakarta memiliki frekuensi laporan yang sedikit namun didominasi oleh indeks fear response yang tinggi (misal: warga takut keselamatan anaknya terancam akibat banjir/kriminalitas), intelligence layer pada WebGIS akan otomatis memberikan bobot prioritas penanganan yang jauh lebih tinggi dibandingkan wilayah dengan banyak laporan yang hanya bersifat "agak mengganggu".
+* Sebagai Alat Perekam Urgensi Kontekstual Warga (Real-Time Crowdsourcing)
+Data ini berfungsi untuk menangkap dimensi kemanusiaan lintas waktu yang tidak bisa direkam oleh sensor fisik institusional mana pun (seperti sensor BMKG atau data volume kendaraan Dishub). Melalui antarmuka browser ponsel, warga Jakarta dapat menginput langsung perasaan objektif mereka di lokasi spesifik secara real-time. WebGIS memanfaatkan struktur tabel atribut file GeoJSON ini (kolom Emoji, Emotion, dan Reason) untuk memicu pop-up informasi dinamis di dashboard, memberikan sinyal darurat kepada pemerintah daerah mengenai masalah apa yang benar-benar mendesak untuk segera dievaluasi dari perspektif komunitas.
+* Sebagai Instrumen Preservasi Makna (Preservation of Meaning)
+Secara metodologis, data spasial ini berfungsi menjaga agar aspirasi masyarakat tidak mengalami reduksi makna atau kehilangan konteks lokal saat diterjemahkan oleh algoritma sistem. Struktur GeoJSON mengunci narasi asli warga sehingga bobot emosional tersebut ikut terbawa dalam seluruh proses pengolahan data WebGIS, hingga masuk ke tahap akhir yaitu community recognition test (uji pengakuan komunitas) untuk memvalidasi apakah visualisasi peta yang dihasilkan sudah sesuai dengan realitas psikologis yang dirasakan warga di lapangan.

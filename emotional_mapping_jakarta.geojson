@@ -1,0 +1,12 @@
+{
+"type": "FeatureCollection",
+"name": "emotional_mapping_jakarta",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{"type":"Feature","properties":{"id":null,"emoji":"😡","emotion":"Angry (Marah)","reason":"Kemacetan parah di jam pulang kerja, banyak kendaraan bermotor memotong jalur sembarangan dan melanggar trotoar pejalan kaki."},"geometry":{"type":"Point","coordinates":[106.795233510393871,-6.17964634513269]}},
+{"type":"Feature","properties":{"id":null,"emoji":"😨","emotion":"Scared (Takut)","reason":"Fasilitas zebra cross kurang pencahayaan saat malam hari, serta durasi lampu hijau untuk penyeberang jalan terlalu cepat."},"geometry":{"type":"Point","coordinates":[106.866105816074253,-6.222716044953555]}},
+{"type":"Feature","properties":{"id":null,"emoji":"😶","emotion":"Neutral (Netral)","reason":"Kondisi arus lalu lintas standar, trotoar tersedia dengan ukuran mencukupi, dan fasilitas lampu penyeberangan berfungsi normal tanpa kendala."},"geometry":{"type":"Point","coordinates":[106.827448194794044,-6.254298249437429]}},
+{"type":"Feature","properties":{"id":null,"emoji":"🤔","emotion":"Confused (Bingung)","reason":"Papan informasi penunjuk arah jalan (signage) atau rute transisi transportasi umum (ujung koridor) tumpang tindih dan membingungkan pengguna jalan baru."},"geometry":{"type":"Point","coordinates":[106.886545477900611,-6.202175550006387]}},
+{"type":"Feature","properties":{"id":null,"emoji":"😊","emotion":"Happy (Senang)","reason":"Fasilitas jalur pedestrian/trotoar sangat luas, bersih, rindang oleh pepohonan, serta dilengkapi dengan tactile paving yang sangat ramah bagi disabilitas."},"geometry":{"type":"Point","coordinates":[106.892877329662042,-6.110037205835588]}}
+]
+}
